@@ -2,105 +2,122 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Feliz Cumpleaños Anita 🎉</title>
 
 <style>
 body {
     margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
     font-family: Arial, sans-serif;
     text-align: center;
-    background: linear-gradient(to bottom, #ffecd2, #fcb69f);
+    background: linear-gradient(180deg, #ffd6e0, #ff9a9e);
 }
 
+/* Título */
 h1 {
-    margin-top: 40px;
-    font-size: 3em;
-    color: #ff4081;
+    font-size: 2.5em;
+    color: #ff2e63;
+    margin: 10px;
 }
 
+/* Texto */
 p {
-    font-size: 1.3em;
+    font-size: 1.2em;
     color: #333;
-    margin: 20px;
+    max-width: 90%;
 }
 
 /* Pastel */
-.pastel {
+.cake {
+    position: relative;
     margin-top: 40px;
     cursor: pointer;
-    display: inline-block;
 }
 
-/* Base del pastel */
-.base {
-    width: 150px;
-    height: 80px;
+/* Base */
+.layer {
+    width: 160px;
+    height: 60px;
     background: #ff69b4;
-    border-radius: 10px;
-    position: relative;
+    border-radius: 12px;
+    margin: auto;
+    box-shadow: 0 5px 0 #d94f91;
 }
 
-/* Parte superior */
-.top {
-    width: 150px;
-    height: 40px;
-    background: #ffb6c1;
-    border-radius: 10px 10px 0 0;
-    position: absolute;
-    top: -30px;
+/* Segunda capa */
+.layer.top {
+    width: 130px;
+    height: 50px;
+    background: #ff85c1;
+    margin-bottom: -10px;
+    box-shadow: 0 5px 0 #e066a3;
+}
+
+/* Crema */
+.icing {
+    width: 130px;
+    height: 15px;
+    background: white;
+    border-radius: 10px;
+    margin: auto;
+    margin-bottom: -5px;
 }
 
 /* Velas */
-.velas {
-    position: absolute;
-    top: -60px;
-    left: 0;
-    width: 100%;
+.candles {
     display: flex;
-    justify-content: space-around;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: -10px;
 }
 
-.vela {
+.candle {
     width: 10px;
     height: 30px;
-    background: #fff;
+    background: white;
+    border-radius: 3px;
     position: relative;
 }
 
 /* Flama */
-.flama {
+.flame {
     width: 10px;
-    height: 15px;
+    height: 12px;
     background: orange;
     border-radius: 50%;
     position: absolute;
-    top: -15px;
+    top: -12px;
     left: 0;
-    display: none;
+    opacity: 0;
+    transition: 0.3s;
+    box-shadow: 0 0 10px orange;
 }
 
-/* Encendida */
-.encendida .flama {
-    display: block;
-    animation: parpadeo 0.5s infinite alternate;
+/* Estado encendido */
+.encendida .flame {
+    opacity: 1;
 }
 
-@keyframes parpadeo {
-    from {transform: scale(1);}
-    to {transform: scale(1.2);}
-}
-
+/* Botón */
 button {
     margin-top: 30px;
     padding: 12px 20px;
     font-size: 16px;
-    background: #ff4081;
+    background: #ff2e63;
     color: white;
     border: none;
     border-radius: 10px;
     cursor: pointer;
 }
 
+button:hover {
+    background: #e02555;
+}
 </style>
 </head>
 
@@ -109,44 +126,46 @@ button {
 <h1>🎉 ¡Feliz Cumpleaños Anita! 🎉</h1>
 
 <p>
-Hoy celebro no solo tu cumpleaños, sino también la bonita amistad que tenemos 💛  
-Gracias por los momentos y por ser una gran amiga.  
-Que este día esté lleno de alegría 🎈✨
+Hoy celebro tu día y también la bonita amistad que tenemos 💛  
+Gracias por los momentos, las risas y por ser una gran amiga ✨
 </p>
 
-<div class="pastel" onclick="toggleVelas()">
-    <div class="base">
-        <div class="top"></div>
-
-        <div class="velas" id="velas">
-            <div class="vela"><div class="flama"></div></div>
-            <div class="vela"><div class="flama"></div></div>
-            <div class="vela"><div class="flama"></div></div>
-        </div>
+<div class="cake" onclick="interactuar()" id="cake">
+    
+    <div class="candles">
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
     </div>
+
+    <div class="icing"></div>
+    <div class="layer top"></div>
+    <div class="layer"></div>
+
 </div>
 
-<p><b>Haz clic en el pastel 🎂</b></p>
+<p><b>Toca el pastel 🎂</b></p>
 
 <button onclick="mensaje()">Mensaje 🎁</button>
 
 <script>
-let encendidas = false;
+let estado = 0;
 
-function toggleVelas() {
-    const velas = document.getElementById("velas");
-    encendidas = !encendidas;
+function interactuar() {
+    const cake = document.getElementById("cake");
 
-    if (encendidas) {
-        velas.classList.add("encendida");
+    if (estado === 0) {
+        cake.classList.add("encendida");
+        estado = 1;
     } else {
-        velas.classList.remove("encendida");
-        alert("🎉 ¡Pediste un deseo! 🎉");
+        cake.classList.remove("encendida");
+        alert("💛 Anita, que todos tus deseos se cumplan. Gracias por tu bonita amistad 🎉");
+        estado = 0;
     }
 }
 
 function mensaje() {
-    alert("Anita 💛 Gracias por tu amistad, es algo muy bonito. Espero que tengas un cumpleaños increíble 🎉🎂");
+    alert("🎉 Feliz cumpleaños Anita 💛 Gracias por tu amistad, es muy especial para mí ✨");
 }
 </script>
 
